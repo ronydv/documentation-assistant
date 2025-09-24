@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: documentation-assistant
+  main:
+    banner-mode: off
+  output:
+    ansi:
+      enabled: ALWAYS
+  datasource:
+    url: jdbc:postgresql://localhost:5433/documentation_rag
+    username: postgres
+    password: 123
+  sql:
+    init:
+      mode: always
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: llama3.2:1b
+        options:
+          temperature: 0.7
+      embedding:
+        model: nomic-embed-text:latest
+  vectorstore:
+    pgvector:
+      index-type: HNSW
+      distance-type: COSINE_DISTANCE
+      dimension: 768
+  docker:
+    compose:
+      lifecycle-management: start_only
